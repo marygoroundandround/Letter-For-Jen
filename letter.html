@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter for My Baby</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #cce6ff;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #3399ff;
+    transform: rotate(-45deg);
+    animation: float 10s linear infinite;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #3399ff;
+    border-radius: 50%;
+  }
+  .heart::before {
+    top: -12.5px;
+    left: 0;
+  }
+  .heart::after {
+    left: 12.5px;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(-45deg) scale(0.5); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-100vh) rotate(-45deg) scale(1); opacity: 0; }
+  }
+
+  /* Envelope button */
+  .envelope-btn {
+    width: 120px;
+    height: 80px;
+    background: #3399ff;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 2;
+    flex-direction: column;
+  }
+
+  /* Envelope flap */
+  .envelope-btn::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 25px solid #66ccff;
+  }
+
+  /* Envelope text */
+  .envelope-btn span {
+    position: relative;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  /* Letter text */
+  .popup-letter {
+    position: absolute;
+    z-index: 1;
+    max-width: 500px;
+    text-align: center;
+    color: #fff;
+    display: none;
+    animation: popin 0.7s ease-out;
+  }
+
+  @keyframes popin {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .popup-letter h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: black;
+    font-family: "Brush Script MT", "Lucida Handwriting", cursive;
+  }
+
+  .popup-letter p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: black;
+    font-family: "Brush Script MT", "Lucida Handwriting", cursive;
+  }
+
+  .popup-letter .close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #3399ff;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+  }
+  .popup-letter .close-btn:hover {
+    background: #66ccff;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="heart" style="left:10%; animation-duration:12s;"></div>
+<div class="heart" style="left:25%; animation-duration:15s;"></div>
+<div class="heart" style="left:40%; animation-duration:10s;"></div>
+<div class="heart" style="left:55%; animation-duration:18s;"></div>
+<div class="heart" style="left:70%; animation-duration:14s;"></div>
+<div class="heart" style="left:85%; animation-duration:20s;"></div>
+
+<!-- Envelope open button -->
+<div class="envelope-btn" onclick="openLetter()">
+  <span>Open</span>
+</div>
+
+<!-- Popup letter -->
+<div class="popup-letter" id="letter">
+  <button class="close-btn" onclick="closeLetter()">✖</button>
+  <h1>To My Baby</h1>
+  <p>Hello, baby. Today is your first day of taking the board exam. I know you’re feeling a mix of emotions right now—especially fear but please don’t worry, I'll be right here for you.</p>
+  <p>Take a breath. Trust yourself. Face it with courage. It will be all worth it—your hardship, your sacrifices. You've proven yourself enough and we all are very proud of you.</p>
+  <p>I love you so much, my baby!</p>
+</div>
+
+<script>
+  function openLetter() {
+    document.querySelector('.envelope-btn').style.display = 'none';
+    document.getElementById('letter').style.display = 'block';
+  }
+
+  function closeLetter() {
+    document.getElementById('letter').style.display = 'none';
+    document.querySelector('.envelope-btn').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
